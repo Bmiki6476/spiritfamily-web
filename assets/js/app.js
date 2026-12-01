@@ -23,6 +23,15 @@
   const DOPRAVA_TEXT = DOPRAVA ? `+ ${DOPRAVA} € doprava (Packeta)` : '';
   // Platba kartou (Stripe) – backend ju zapne, keď má kľúč; web sa to dozvie z odpovede ?a=akcie / ?a=info
   let PLATBY = false;
+  let darcekZHashu = false; // akcie.html#<id>-darcek otvorí rezerváciu s predvoleným darčekom
+  const DARCEK_KLUC = 'sf_darcek';
+  const ulozDarcek = d => { try { localStorage.setItem(DARCEK_KLUC, JSON.stringify(d)); } catch (e) { /* súkromné okno */ } };
+  const nacitajDarcek = () => {
+    try {
+      const d = JSON.parse(localStorage.getItem(DARCEK_KLUC) || 'null');
+      return d && Date.now() - d.t < 1000 * 60 * 60 * 24 * 60 ? d : null;
+    } catch (e) { return null; }
+  };
   const cisloCeny = c => { const m = String(c ?? '').replace(/\s/g, '').match(/\d+(?:[.,]\d+)?/); return m ? Number(m[0].replace(',', '.')) : 0; };
   const eur = n => `${(Math.round(n * 100) / 100).toFixed(2).replace('.', ',').replace(',00', '')} €`;
 
@@ -257,6 +266,13 @@
         <label class="fld"><span>Telefón</span><input type="tel" name="telefon" autocomplete="tel" maxlength="30" placeholder="09xx xxx xxx" required></label>
       </div>
       <label class="fld"><span>Poznámka <em>(nepovinné)</em></span><textarea name="poznamka" rows="2" maxlength="500"></textarea></label>
+      ${karta ? `<label class="opt opt-darcek"><input type="checkbox" name="darcek"${darcekZHashu ? ' checked' : ''}><span><strong>🎁 Kupujem ako darček</strong>zaplatíte kartou a hneď si vytlačíte darčekovú poukážku s menom obdarovaného</span></label>
+      <div class="darcek-box"${darcekZHashu ? '' : ' hidden'}>
+        <div class="row2">
+          <label class="fld"><span>Pre koho je darček</span><input name="darcek_pre" maxlength="60" placeholder="meno na poukážku"></label>
+          <label class="fld"><span>Venovanie <em>(nepovinné)</em></span><input name="darcek_text" maxlength="90" placeholder="Všetko najlepšie!"></label>
+        </div>
+      </div>` : ''}
       ${platba}
       ${alko ? '<label class="chk"><input type="checkbox" name="vek"> <span>Všetci, pre ktorých rezervujem, majú viac ako 18 rokov.</span></label>' : ''}
       <label class="chk"><input type="checkbox" name="suhlas"> <span>Beriem na vedomie <a href="ochrana-udajov.html" target="_blank">informácie o spracovaní osobných údajov</a>.</span></label>
@@ -280,6 +296,13 @@
     };
     if (data.ucast === 'online' && data.platba === 'voucher') data.platba = 'neskor';
     if (data.platba !== 'voucher') data.voucher = '';
+    const darcek = !!fd.get('darcek');
+    const darcekPre = txt('darcek_pre');
+    if (darcek) {
+      data.platba = 'karta';
+      data.voucher = '';
+      data.poznamka = [`DARČEK pre: ${darcekPre}`, data.poznamka].filter(Boolean).join(' | ').slice(0, 500);
+    }
 
     $$('.bad', f).forEach(x => x.classList.remove('bad'));
     const chyby = [];
@@ -290,6 +313,7 @@
     if (data.ucast === 'online' && data.adresa.length < 10) zle('adresa', 'Doplňte adresu, kam pošleme vzorky.');
     if (f.elements.vek && !f.elements.vek.checked) zle('vek', 'Degustácie sú len pre plnoletých.');
     if (!data.suhlas) zle('suhlas', 'Potvrďte, prosím, informácie o spracovaní údajov.');
+    if (darcek && darcekPre.length < 2) zle('darcek_pre', 'Napíšte, pre koho je darček – meno pôjde na poukážku.');
     if (chyby.length) {
       msg.textContent = chyby[0];
       $('.bad', f).focus();
@@ -302,6 +326,11 @@
     try {
       const res = await rezervuj(data, a);
       if (!res || !res.ok) throw new Error((res && res.chyba) || 'Rezerváciu sa nepodarilo uložiť.');
+      if (darcek) ulozDarcek({
+        pre: darcekPre, venovanie: txt('darcek_text'), od: data.meno, akcia: a.nazov, podnadpis: a.podnadpis || '',
+        datum: isoDen(a.start), cas: a.cas || '', koniec: a.koniec || '', pocet: data.pocet,
+        online: data.ucast === 'online', typ: a.typ, obj: res.obj || '', t: Date.now()
+      });
       if (res.platba) {
         btn.textContent = 'Presmerúvam na platbu…';
         window.location.href = res.platba;
@@ -322,6 +351,7 @@
         <p>Ďakujeme, ${esc(data.meno.split(/\s+/)[0])}! Zapísali sme ${online ? `objednávku vzoriek (${balicky})` : `miesto pre <strong>${osob(data.pocet)}</strong>`} na ${kedyText}.</p>
         ${online ? '<p>Platobné údaje a informácie k doručeniu vzoriek vám pošleme e-mailom. Odkaz na prenos pošleme pred degustáciou a záznam vám zostane.</p>' : ''}
         ${data.platba === 'voucher' ? '<p>Voucher zo Zľavomatu si pripravte pri vstupe – vytlačený alebo v mobile.</p>' : ''}
+        ${darcek ? '<p><a class="btn btn-sm" href="darcek.html">🎁 Darčeková poukážka</a></p>' : ''}
         <p>${DEMO ? '<em>Ukážkový režim – nič sa neuložilo.</em>' : `Potvrdenie sme poslali na <strong>${esc(data.email)}</strong>.`} Ak niečo potrebujete zmeniť, zavolajte na <a href="${TEL_HREF}">${esc(TEL)}</a>.</p>`;
       f.replaceWith(box);
       box.focus();
@@ -348,7 +378,11 @@
         const pocet = parseInt(f.elements.pocet.value, 10) || 1;
         const suma = (cisloCeny(a.cena) + (online ? DOPRAVA : 0)) * pocet;
         const vOpt = $('.opt-voucher', f);
-        vOpt.hidden = online;
+        const darcek = !!(f.elements.darcek && f.elements.darcek.checked);
+        vOpt.hidden = online || darcek;
+        $('input[value=neskor]', f).closest('.opt').hidden = darcek;
+        if (darcek && $('input[value=karta]', f)) $('input[value=karta]', f).checked = true;
+        if ($('.darcek-box', f)) $('.darcek-box', f).hidden = !darcek;
         if (online && f.elements.platba.value === 'voucher') $('input[value=neskor]', f).checked = true;
         const sposob = f.elements.platba.value;
         const kartou = sposob === 'karta';
@@ -917,6 +951,9 @@
         if (d.zaplatene) {
           const oslava = d.druh === 'oslava';
           const sukromna = d.druh === 'sukromna';
+          let darcek = !oslava && !sukromna ? nacitajDarcek() : null;
+          if (darcek && !darcek.obj && Date.now() - darcek.t < 1000 * 60 * 60 * 3) { darcek.obj = d.obj || ''; ulozDarcek(darcek); }
+          if (darcek && darcek.obj !== (d.obj || '')) darcek = null;
           box.className = 'pay-box ok';
           box.innerHTML = `<p class="eyebrow">Zaplatené · ${esc(d.obj || '')}</p>
             <h2>Ďakujeme${d.meno ? ', ' + esc(d.meno) : ''}!</h2>
@@ -926,9 +963,9 @@
               ? 'Termín vám čo najskôr potvrdíme telefonicky alebo e-mailom a dohodneme podrobnosti. Ak by sme v tomto termíne nemohli prísť, celú sumu vám vrátime.'
               : sukromna
                 ? 'Súkromná degustácia je zarezervovaná, bar bude v tom čase len pre vás. Ak chcete upresniť výber fliaš, odpovedzte na potvrdzovací e-mail.'
-                : 'Miesto je vaše, tešíme sa na vás.'}</p>
+                : darcek ? `Darček pre <strong>${esc(darcek.pre)}</strong> je zaplatený. Vytlačte si poukážku alebo ju uložte ako PDF a pošlite.` : 'Miesto je vaše, tešíme sa na vás.'}</p>
             <p>Potvrdenie sme poslali na <strong>${esc(d.email)}</strong>. Doklad o platbe vám pošle aj Stripe.</p>
-            <a class="btn" href="${oslava ? 'index.html' : 'akcie.html'}">${oslava ? 'Späť na úvod' : 'Ďalšie akcie'}</a>`;
+            ${darcek ? '<a class="btn" href="darcek.html">🎁 Darčeková poukážka</a> ' : ''}<a class="btn${darcek ? ' btn-ghost' : ''}" href="${oslava ? 'index.html' : 'akcie.html'}">${oslava ? 'Späť na úvod' : 'Ďalšie akcie'}</a>`;
           return;
         }
         if (d.stav === 'expired') {
@@ -945,6 +982,36 @@
       await pauza(2500);
     }
     box.innerHTML = `<h2>Platbu ešte spracúvame</h2><p>Potvrdenie vám príde e-mailom do 15 minút. Ak nepríde, ${kontakt}.</p>`;
+  }
+
+  function initDarcek() {
+    const d = nacitajDarcek();
+    const box = $('#darcek-poukazka');
+    if (!d || !box) return;
+    const [y, m, dd] = String(d.datum).split('-').map(Number);
+    const den = new Date(y, m - 1, dd);
+    const cas = d.cas ? (d.koniec ? `${d.cas} – ${d.koniec}` : `od ${d.cas}`) : '';
+    box.innerHTML = `<article class="poukazka t-${esc(d.typ || 'ine')}">
+      <div class="pk-ram">
+        <img class="pk-logo" src="img/logo-zlate.png" alt="Spirit Family">
+        <p class="pk-eyebrow">Darčeková poukážka</p>
+        <p class="pk-pre">pre <strong>${esc(d.pre)}</strong></p>
+        <h2 class="pk-akcia">${esc(d.akcia)}</h2>
+        ${d.podnadpis ? `<p class="pk-sub">${esc(d.podnadpis)}</p>` : ''}
+        <dl class="pk-fakty">
+          <div><dt>Kedy</dt><dd>${DNI[den.getDay()]} ${den.getDate()}. ${den.getMonth() + 1}. ${y}</dd></div>
+          ${cas ? `<div><dt>Čas</dt><dd>${esc(cas)}</dd></div>` : ''}
+          <div><dt>${d.online ? 'Balíčky' : 'Vstup'}</dt><dd>${d.online ? `${d.pocet} ${sklon(d.pocet, 'balíček', 'balíčky', 'balíčkov')}` : osob(d.pocet)}</dd></div>
+          <div><dt>Kde</dt><dd>${d.online ? 'online + vzorky domov' : 'Stromová 1, Trenčín'}</dd></div>
+        </dl>
+        ${d.venovanie ? `<p class="pk-venovanie">„${esc(d.venovanie)}“</p>` : ''}
+        <p class="pk-od">${d.od ? `Daruje ${esc(d.od)}` : ''}</p>
+        <p class="pk-fine">Vstupné je zaplatené${d.obj ? ` · číslo ${esc(d.obj)}` : ''} · rezervácia na meno ${esc(d.od || '')} · len pre 18+ · spiritfamily.sk · 0914 365 920</p>
+      </div>
+    </article>`;
+    const akcie = $('.darcek-akcie');
+    akcie.hidden = false;
+    $('[data-tlac]', akcie).addEventListener('click', () => window.print());
   }
 
   /* ---------- Modálne okno ---------- */
@@ -1098,12 +1165,15 @@
     render();
 
     const otvorZHashu = () => {
-      const hash = decodeURIComponent(location.hash.slice(1));
+      let hash = decodeURIComponent(location.hash.slice(1));
+      darcekZHashu = /-darcek$/.test(hash);
+      if (darcekZHashu) hash = hash.replace(/-darcek$/, '');
       const a = hash && akcie.find(x => x.id === hash);
-      if (!a) return;
+      if (!a) { darcekZHashu = false; return; }
       mes = new Date(a.start.getFullYear(), a.start.getMonth(), 1);
       render();
       otvorAkciu(a);
+      darcekZHashu = false;
     };
     window.addEventListener('hashchange', otvorZHashu);
     otvorZHashu();
@@ -1275,6 +1345,7 @@
   if (stranka === 'novinky') initNovinky();
   if (stranka === 'degustacia-u-vas') initOslava();
   if (stranka === 'platba') initPlatba();
+  if (stranka === 'darcek') initDarcek();
 
   if (DEMO && !MAILOM) {
     const b = document.createElement('div');

@@ -595,3 +595,36 @@ body.modal-open { overflow: hidden; }
 }
 .priv-extra { margin: -14px 0 22px; font: 600 14px var(--f-cond); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .sk-sum { margin-top: 6px; }
+
+/* ---------- Darček: voľba vo formulári + vytlačiteľná poukážka ---------- */
+.opt-darcek { margin: 6px 0 12px; }
+.darcek-box { margin: 0 0 12px; }
+.darcek-akcie { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; margin-top: 26px; }
+.darcek-akcie .fine { flex-basis: 100%; text-align: center; }
+.poukazka { --acc: var(--gold); max-width: 820px; margin: 0 auto; padding: 14px; border-radius: 18px; background: radial-gradient(120% 90% at 50% 0%, #2a2014 0%, #120e09 60%, #0d0a07 100%); border: 1px solid var(--line2); box-shadow: 0 30px 80px rgba(0, 0, 0, .45); color: var(--text); }
+.poukazka .pk-ram { position: relative; padding: 46px 40px 30px; border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); border-radius: 12px; text-align: center; }
+.poukazka .pk-ram::before, .poukazka .pk-ram::after { content: '✦'; position: absolute; top: 14px; color: var(--acc); font-size: 14px; }
+.poukazka .pk-ram::before { left: 18px; } .poukazka .pk-ram::after { right: 18px; }
+.pk-logo { height: 64px; width: auto; margin: 0 auto 14px; }
+.pk-eyebrow { font: 600 15px var(--f-cond); letter-spacing: .42em; text-transform: uppercase; color: var(--acc); }
+.pk-pre { margin-top: 10px; font: italic 400 22px var(--f-serif); color: var(--muted); }
+.pk-pre strong { font-weight: 600; color: var(--gold2); }
+.pk-akcia { margin: 8px 0 2px; font: 400 clamp(54px, 9vw, 92px)/.95 var(--f-display); letter-spacing: .02em; color: #fff; }
+.pk-sub { color: var(--muted); font: 500 17px var(--f-cond); letter-spacing: .1em; text-transform: uppercase; }
+.pk-fakty { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 26px 0 18px; }
+.pk-fakty div { padding: 12px 10px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, .02); }
+.pk-fakty dt { font: 600 12px var(--f-cond); letter-spacing: .24em; text-transform: uppercase; color: var(--dim); }
+.pk-fakty dd { margin: 4px 0 0; font: 600 18px var(--f-cond); color: #fff; }
+.pk-venovanie { margin: 6px 0; font: italic 400 24px var(--f-serif); color: var(--gold2); }
+.pk-od { font: 500 16px var(--f-cond); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.pk-fine { margin-top: 18px; font-size: 12px; color: var(--dim); }
+@media (max-width: 600px) { .poukazka .pk-ram { padding: 36px 18px 24px; } }
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  .page-darcek main { padding: 12mm; }
+  html, body { background: #0d0a07 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page-darcek .hdr, .page-darcek .ftr, .page-darcek footer, .page-darcek .no-print, .page-darcek .cookie, .page-darcek .demo-badge { display: none !important; }
+  .page-darcek .sec { padding: 0 !important; }
+  .page-darcek .poukazka { box-shadow: none; max-width: none; break-inside: avoid; }
+}
+.aycd-roka { display: inline-block; margin-right: 10px; padding: 3px 10px 2px; border-radius: 999px; background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #1a1209; font-weight: 700; letter-spacing: .2em; }
