@@ -301,7 +301,9 @@
     if (darcek) {
       data.platba = 'karta';
       data.voucher = '';
-      data.poznamka = [`DARČEK pre: ${darcekPre}`, data.poznamka].filter(Boolean).join(' | ').slice(0, 500);
+      // venovanie ide aj do tabuľky (Rezervácie → poznámka), aby sa poukážka dala vystaviť znova
+      const venovanie = txt('darcek_text');
+      data.poznamka = [`DARČEK pre: ${darcekPre}`, venovanie ? `Venovanie: „${venovanie}“` : '', data.poznamka].filter(Boolean).join(' | ').slice(0, 500);
     }
 
     $$('.bad', f).forEach(x => x.classList.remove('bad'));
