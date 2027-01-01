@@ -883,7 +883,7 @@ dlg('Pridať na plochu',vnutri&&ios?'<p>Hru máš otvorenú vo Facebooku. Ťukni
 if('serviceWorker'in navigator)addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),4000));
 })();
 </script><script>// prihlásenie: kampane, rozohrané hry a posledných 10 ťahov na serveri; bez prihlásenia ostáva všetko len v zariadení
-(()=>{const API=window.TK_API||'https://script.google.com/macros/s/AKfycbyDsLbxlkW6W8Apq6QCfx36QYcPm5KqYcEC2OmhtpqC5iA0AIUddIj87dGg40tVzdbj1A/exec',L=localStorage,b=$('bUcet');
+(()=>{const API=window.TK_API||'https://script.google.com/macros/s/AKfycbxHmFrIdHz1ty9mQD_oVgOmSu9aZE_Xa1sNJ8ZEGsmOadZ8qYwH8jV8Uiaj8Uj5YeFNMg/exec',L=localStorage,b=$('bUcet');
 let U=null,cas=0,ide=null,zmena=0;try{U=JSON.parse(L.tk_ucet||'null')}catch(e){}
 const pis=(k,v)=>{try{v==null?L.removeItem(k):L[k]=v;return 1}catch(e){return 0}},ulozU=()=>pis('tk_ucet',U?JSON.stringify(U):null);
 const stav=()=>{b.classList.toggle('hide',!U&&L.tk_srv!='1');b.textContent=U?'Hráč: '+U.meno:'Prihlásiť sa a uložiť postup'};stav();
