@@ -628,3 +628,6 @@ body.modal-open { overflow: hidden; }
   .page-darcek .poukazka { box-shadow: none; max-width: none; break-inside: avoid; }
 }
 .aycd-roka { display: inline-block; margin-right: 10px; padding: 3px 10px 2px; border-radius: 999px; background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #1a1209; font-weight: 700; letter-spacing: .2em; }
+
+/* položka len v mobilnom menu, na šírku by sa menu zalomilo */
+@media (min-width: 1021px) { .nav .len-mob { display: none; } }
