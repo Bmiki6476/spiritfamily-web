@@ -110,7 +110,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
  <p style="text-align:center">Veď hrdinu, buduj hrad a dobyj nepriateľskú pevnosť skôr, než on dobyje tvoju.</p>
  <div><b>Tvoj národ vo voľnej hre</b><div class="g2" id="oFac"></div></div>
  <div><b>Obtiažnosť</b><div class="row" id="oDif"></div></div>
- <button id="bCamp" style="font-size:22px;min-height:58px">Kampane</button><button id="bNew">Voľná hra</button><button id="bCont">Pokračovať v uloženej hre</button><button id="bLoad">Načítať starší ťah</button><button id="bHelp">Ako sa hrá</button><button id="bInst">Pridať na plochu ako appku</button><a href="/" id="sf">spiritfamily.sk</a></div></div>
+ <button id="bCamp" style="font-size:22px;min-height:58px">Kampane</button><button id="bNew">Voľná hra</button><button id="bCont">Pokračovať v uloženej hre</button><button id="bLoad">Načítať starší ťah</button><button id="bHelp">Ako sa hrá</button><button id="bUcet" class="hide">Prihlásiť sa a uložiť postup</button><button id="bInst">Pridať na plochu ako appku</button><a href="/" id="sf">spiritfamily.sk</a></div></div>
 <div id="dlg" class="hide"></div><div id="tip" class="hide"></div>
 <script type="importmap">{"imports":{"three":"./kniznica/three.module.min.js","three/addons/":"./kniznica/"}}</script>
 <script>
@@ -765,5 +765,41 @@ b.onclick=async()=>{if(ev){ev.prompt();const r=await ev.userChoice;ev=null;if(r.
 if(vnutri&&and){if(!await dlg('Pridať na plochu','<p>Hru máš otvorenú vo Facebooku, odtiaľ sa na plochu pridať nedá. Otvor ju v Chrome a ťukni na toto tlačidlo znova.</p>',['Otvoriť v Chrome','Späť']))location.href='intent://spiritfamily.sk/hra/#Intent;scheme=https;package=com.android.chrome;end';return}
 dlg('Pridať na plochu',vnutri&&ios?'<p>Hru máš otvorenú vo Facebooku. Ťukni na tri bodky a vyber otvorenie v externom prehliadači (Safari).</p><p>V Safari potom ťukni na <b>Zdieľať</b> a <b>Pridať na plochu</b>.</p>':ios?'<p>1. Ťukni na <b>Zdieľať</b> (štvorček so šípkou nahor).</p><p>2. Vyber <b>Pridať na plochu</b>.</p><p>3. Potvrď <b>Pridať</b>. Hra sa potom spúšťa z ikony ako appka.</p>':and?'<p>1. Ťukni na ponuku prehliadača (tri bodky).</p><p>2. Vyber <b>Pridať na plochu</b> alebo <b>Inštalovať aplikáciu</b>.</p>':'<p>V Chrome alebo Edge klikni na ikonu inštalácie vpravo v riadku s adresou. V telefóne otvor <b>spiritfamily.sk/hra</b>.</p>',['Rozumiem'])};
 if('serviceWorker'in navigator)addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.register('sw.js').catch(()=>{}),4000));
+})();
+</script><script>// prihlásenie: kampane, rozohrané hry a posledných 10 ťahov na serveri; bez prihlásenia ostáva všetko len v zariadení
+(()=>{const API=window.TK_API||'https://script.google.com/macros/s/AKfycbyDsLbxlkW6W8Apq6QCfx36QYcPm5KqYcEC2OmhtpqC5iA0AIUddIj87dGg40tVzdbj1A/exec',L=localStorage,b=$('bUcet');
+let U=null,cas=0,ide=null,zmena=0;try{U=JSON.parse(L.tk_ucet||'null')}catch(e){}
+const pis=(k,v)=>{try{v==null?L.removeItem(k):L[k]=v;return 1}catch(e){return 0}},ulozU=()=>pis('tk_ucet',U?JSON.stringify(U):null);
+const stav=()=>{b.classList.toggle('hide',!U&&L.tk_srv!='1');b.textContent=U?'Hráč: '+U.meno:'Prihlásiť sa a uložiť postup'};stav();
+const volaj=async o=>{const r=await fetch(API,{method:'POST',body:JSON.stringify({a:'hra',...o})});return r.json()};
+const hex=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function kluc(m,h){const t=new TextEncoder,k=await crypto.subtle.importKey('raw',t.encode(h.normalize('NFC')),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:t.encode('tiene-koruny:'+m.toLowerCase()),iterations:210000},k,256))}
+const zbal=async s=>{const q=new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let o='';for(let i=0;i<q.length;i+=8192)o+=String.fromCharCode(...q.subarray(i,i+8192));return btoa(o)};
+const rozbal=async s=>new Response(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+// čas poslednej zmeny každej pozície, podľa neho vyhrá novšia
+const T=()=>{try{return JSON.parse(L.tk_t)||{}}catch(e){return{}}},znac=k=>{const t=T();t[k]=Date.now();pis('tk_t',JSON.stringify(t));zmena=1};
+{const s0=save;save=function(){const k=G.ms?'tk_save_m':'tk_save',p=L[k],r=s0();if(r&&r!==p)znac(k);return r}}
+const obal=()=>({v:1,t:T(),camp:CS,m:L.tk_save_m||null,f:L.tk_save||null,last:L.tk_last||null,auto:autos()});
+function spoj(d){if(!d||d.v!=1)return;for(const k in d.camp?.s||{})CS.s[k]=Math.max(CS.s[k]||0,d.camp.s[k]);for(const k in d.camp?.e||{}){const a=CS.e[k],c=d.camp.e[k];if(!a||c.lv>a.lv||c.lv==a.lv&&c.xp>a.xp)CS.e[k]=c}csave();
+ const t=T(),hra=G&&!G.over&&$('title').classList.contains('hide')&&$('camp').classList.contains('hide');let naj=0;for(const[k,v]of[['tk_save_m',d.m],['tk_save',d.f]]){const x=d.t?.[k]||0;if(x>(t[k]||0)&&!(hra&&(G.ms?'tk_save_m':'tk_save')==k)){if(pis(k,v)){t[k]=x;if(d.last==k&&x>=Math.max(...Object.values(t)))naj=k}}}if(naj)pis('tk_last',naj);pis('tk_t',JSON.stringify(t));
+ const M=new Map;for(const a of[...(d.auto||[]),...autos()]){const k=a.id+'/'+a.d,o=M.get(k);if(!o||a.t>o.t)M.set(k,a)}let A=[...M.values()].sort((a,c)=>c.t-a.t).slice(0,AUTO);while(A.length&&!pis('tk_auto',JSON.stringify(A)))A.pop();
+ if(!$('title').classList.contains('hide'))showTitle();else if(!$('camp').classList.contains('hide'))drawCamp()}
+async function posli(nat){if(!U||ide||!nat&&(!zmena||Date.now()-cas<150000))return ide;cas=Date.now();zmena=0;return ide=(async()=>{try{for(let i=0;i<3;i++){const r=await volaj({o:'uloz',meno:U.meno,kluc:U.kluc,rev:U.rev,data:await zbal(JSON.stringify(obal()))});
+  if(r.ok){U.rev=r.rev;ulozU();return 1}if(r.novsie){if(r.data)spoj(JSON.parse(await rozbal(r.data)));U.rev=r.rev;ulozU();continue}if(r.heslo){U=null;ulozU();stav();toast('Prihlásenie už neplatí, prihlás sa znova')}return 0}}catch(e){zmena=1;return 0}finally{ide=null}})()}
+async function stiahni(){if(!U)return;try{const r=await volaj({o:'nacitaj',meno:U.meno,kluc:U.kluc});if(r.ok){if(r.data&&r.rev!=U.rev)spoj(JSON.parse(await rozbal(r.data)));U.rev=r.rev;ulozU();zmena=1}else if(r.heslo){U=null;ulozU();stav()}}catch(e){}}
+const P='style="display:block;width:100%;margin-top:3px;font:500 18px Alegreya Sans,sans-serif;padding:9px 10px;border:2px solid #8a5c2c;border-radius:5px;background:#fffaf0;color:#2c150f;user-select:text;-webkit-user-select:text"';
+async function form(chyba='',m=''){let h='';const w=dlg('Hráč',`<p>Prihlásený hráč má kampane a uložené pozície na každom telefóne aj počítači.</p>${chyba?`<p role="alert" style="color:#8f1414;font-weight:700">${chyba}</p>`:''}<p><label>Prezývka<input id="uM" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" ${P}></label></p><p><label>Heslo, aspoň 6 znakov<input id="uH" type="password" maxlength="80" autocomplete="current-password" ${P}></label></p><p style="font-size:15px">Prvýkrát zvoľ Nový hráč. Použi iné heslo ako inde a zapamätaj si ho. E-mail nepýtame, preto sa zabudnuté heslo nedá obnoviť.</p>`,['Prihlásiť','Nový hráč','Späť']);
+ const a=$('uM'),c=$('uH');a.value=m;a.oninput=()=>m=a.value;c.oninput=()=>h=c.value;c.onkeydown=e=>{if(e.key=='Enter')$('dlg').querySelector('[data-k="0"]').click()};if(!('ontouchstart'in window))(m?c:a).focus();
+ const i=await w;if(i>1)return;m=m.trim().replace(/\s+/g,' ');if(!/^[\p{L}\p{N}][\p{L}\p{N} ._-]{2,19}$/u.test(m))return form('Prezývka musí mať 3 až 20 znakov: písmená, číslice, medzera, bodka alebo pomlčka.',m);if(h.length<6)return form('Heslo musí mať aspoň 6 znakov.',m);
+ b.disabled=true;b.textContent=i?'Zakladám hráča':'Prihlasujem';let r;try{const k=await kluc(m,h);r=await volaj(i?{o:'novy',meno:m,kluc:k,data:await zbal(JSON.stringify(obal()))}:{o:'nacitaj',meno:m,kluc:k});if(r.ok){U={meno:m,kluc:k,rev:r.rev};ulozU();if(!i){if(r.data)spoj(JSON.parse(await rozbal(r.data)));await posli(1)}}}catch(e){r={chyba:'Server neodpovedá. Skontroluj internet a skús to znova.'}}
+ b.disabled=false;stav();if(!r.ok)return form(r.chyba||'Nepodarilo sa.',m);toast(i?'Hráč je založený, postup sa ukladá':'Prihlásený, postup je načítaný')}
+b.onclick=async()=>{if(!U)return form();const c=await dlg('Hráč: '+esc(U.meno),'<p>Postup sa ukladá na server počas hry a pri jej zatvorení.</p>',['Uložiť teraz','Odhlásiť','Zmazať účet','Späť']);
+ if(c==0){toast('Ukladám');toast(await posli(1)?'Uložené na server':'Nepodarilo sa, skontroluj internet')}
+ if(c==1){b.disabled=true;const ok=await posli(1);b.disabled=false;if(!ok&&await dlg('Odhlásiť','<p>Posledný postup sa nepodarilo uložiť na server. V tomto zariadení ostane.</p>',['Odhlásiť','Späť']))return;U=null;ulozU();stav();toast('Odhlásený, pozície v tomto zariadení ostali')}
+ if(c==2&&!await dlg('Zmazať účet',`<p>Hráč ${esc(U.meno)} a jeho pozície na serveri sa natrvalo zmažú. Pozície v tomto zariadení ostanú.</p>`,['Zmazať','Späť'])){let r={};try{r=await volaj({o:'zmaz',meno:U.meno,kluc:U.kluc})}catch(e){}if(!r.ok)return toast('Nepodarilo sa, skús to znova');U=null;ulozU();stav();toast('Účet je zmazaný')}};
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+setInterval(()=>posli(),20000);{const f0=finish;finish=function(...a){znac(G.ms?'tk_save_m':'tk_save');const r=f0(...a);setTimeout(()=>posli(1),1500);return r}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(zmena)posli(1)}else if(U&&!zmena&&Date.now()-cas>60000&&!$('title').classList.contains('hide')){cas=Date.now();stiahni()}});
+ready.then(()=>{if(U)stiahni();else if(L.tk_srv!='1'&&window.CompressionStream)fetch(API+'?a=info').then(r=>r.json()).then(r=>{if(r.hra){pis('tk_srv','1');stav()}}).catch(()=>{})});
 })();
 </script></body></html>
