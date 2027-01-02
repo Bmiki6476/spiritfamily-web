@@ -134,7 +134,54 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 /* hostinec a viac hrdinov */
 #hlist{position:absolute;left:26px;top:50%;transform:translateY(-50%);display:grid;gap:7px;z-index:3}#hlist button{position:relative;width:62px;height:66px;padding:0;min-height:0;background:radial-gradient(#8a6a44,#3a2214);border:2px solid #8a5c2c;border-radius:8px;overflow:hidden}#hlist .on{border-color:#ffd777;box-shadow:0 0 10px #ffc845b0}#hlist canvas{width:58px;height:58px}#hlist i{position:absolute;left:2px;bottom:2px;height:5px;background:#7ddc5a;border-radius:3px}#hlist b{position:absolute;right:4px;top:2px;color:#fff;font-size:14px;text-shadow:0 0 3px #000,0 0 3px #000}
 .khg{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.kh{display:flex;flex-direction:column;gap:7px}.kh button{margin-top:auto}.kh .bh canvas{width:84px;height:84px}#shd h3{margin:8px 0 4px}#shd .arts{margin:4px 0}
-@media(max-width:620px){#hlist{left:12px;top:42%}#hlist button{width:50px;height:54px}#hlist canvas{width:46px;height:46px}}@media(orientation:landscape) and (max-height:520px){#hlist{top:56%;gap:4px}#hlist button{width:46px;height:48px}#hlist canvas{width:42px;height:42px}}</style></head><body>
+@media(max-width:620px){#hlist{left:12px;top:42%}#hlist button{width:50px;height:54px}#hlist canvas{width:46px;height:46px}}@media(orientation:landscape) and (max-height:520px){#hlist{top:56%;gap:4px}#hlist button{width:46px;height:48px}#hlist canvas{width:42px;height:42px}}
+/* ===== V17: nové okná – bridlica, bronz, zlato len na hlavnej akcii ===== */
+:root{--deep:#0c1016;--wood:#131922;--wood2:#1c2430;--edge:#9c8050;--par:#1a212c;--ink:#e6dfcf;--txt:#ece5d5;--gold:#e3bd72;--lin:#ffffff14;--pan:linear-gradient(180deg,#1f2733,#151b24)}
+body{background:#0c1016;font-size:17px}
+h1,h2,h3{letter-spacing:.01em;color:#f3e6c8;font-weight:500}
+#side,#res,#bbar,#town,#camp,#kron{background-image:none}
+#side{background:linear-gradient(180deg,#171e28,#10151d);box-shadow:inset 1px 0 0 #9c805066,inset 14px 0 24px -14px #000;padding:14px;gap:12px}
+#res{background:linear-gradient(180deg,#171d27,#0e131a);box-shadow:inset 0 1px 0 #9c805066;gap:26px;padding:0 20px;font-weight:500;font-variant-numeric:tabular-nums}
+#town,#camp,#kron{background:radial-gradient(120% 70% at 50% 0,#243044,#0d1117 62%)}
+#mapw:after,#cmap:after{border:0!important;border-image:none!important;box-shadow:inset 0 0 0 1px #9c805055,inset 0 0 90px #00000070}
+#mini{border:1px solid var(--edge);border-image:none;border-radius:4px;box-shadow:0 0 0 4px #0b0f15,0 0 0 5px #ffffff12;background:#090c11}
+button{font:500 17px/1.2 "Alegreya Sans",Candara,sans-serif;color:#efe7d6;text-shadow:none;border:1px solid #58606e;border-image:none;border-radius:4px;background:linear-gradient(180deg,#2e3847,#212936);box-shadow:inset 0 1px 0 #ffffff1c,0 2px 5px #0006;padding:6px 14px;filter:none;transition:background .15s,border-color .15s,color .15s}
+button:hover:not(:disabled){filter:none;border-color:var(--gold);color:#fff4da;background:linear-gradient(180deg,#3a4658,#293343)}
+button:disabled{opacity:1;filter:none;color:#8d95a1;border-color:#323a46;background:#1a202a;box-shadow:none}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button.on{border-color:var(--gold);color:#ffe6ad;text-shadow:none;background:linear-gradient(180deg,#4a3f2b,#31291c)}
+#bEnd,#bCamp,#dlg .btns button:first-child,#qWait0{border-color:#f0d08a;color:#22180a;font-weight:700;background:linear-gradient(180deg,#ecc981,#bd8d40);box-shadow:inset 0 1px 0 #fff3cf,0 3px 10px #0008}
+#bEnd:hover:not(:disabled),#bCamp:hover:not(:disabled),#dlg .btns button:first-child:hover:not(:disabled){color:#1a1206;background:linear-gradient(180deg,#f7dba0,#cc9b4c)}
+#bEnd:disabled{color:#8d95a1;border-color:#323a46;background:#1a202a;box-shadow:none}
+.card{background:var(--pan);color:var(--ink);border:1px solid #3c4553;border-radius:6px;box-shadow:inset 0 1px 0 #ffffff12,0 4px 14px #0005;padding:12px}
+.card h3{color:var(--gold)}.card small{color:#b9bfc8;opacity:1}
+.bd.done{filter:none;background:linear-gradient(180deg,#1b2a27,#141c1e);border-color:#3f6457}.bd.done>b{color:#8fd0ae;font-weight:500}
+.bar{background:#0008;height:6px}.bar b{background:linear-gradient(90deg,#4f9a5e,#8fd07c)}.bar.m b{background:linear-gradient(90deg,#3a6fc0,#7db4f2)}
+.sl,.vvo span,.arts span{background:radial-gradient(circle at 50% 35%,#4a5668,#1c232e)!important;border:1px solid #58606e;border-image:none;border-radius:4px}
+.sl:hover{background:radial-gradient(circle at 50% 35%,#5d6b80,#232c39)!important}.sl.sel{outline:2px solid var(--gold)}.sl b{right:4px;bottom:1px;font-weight:700}
+#tip,#toast,#goal,#uloz,#ban{background:#11161ff2;color:#ece5d5;border:1px solid #9c805099;border-radius:5px;box-shadow:0 8px 24px #000a}
+#bbar{background:linear-gradient(180deg,#171d27,#0e131a);border-top:1px solid #9c805088;padding:10px 14px}#bhint{background:#0a0e14;color:#dcd5c5;border:1px solid #2c3440;border-radius:4px;padding:6px 14px}
+#dlg{background:#05080cb8;backdrop-filter:blur(3px)}
+#dlg>div{background:linear-gradient(180deg,#222b38,#141a23);color:var(--ink);border:1px solid var(--edge);border-image:none;border-radius:8px;padding:26px 30px;box-shadow:0 0 0 5px #0c1016,0 0 0 6px #9c805055,0 24px 80px #000}
+#dlg h2{color:#f3e6c8;padding-bottom:12px;border-bottom:1px solid #9c805055}
+#tscene{border:0;border-image:none;border-radius:6px;box-shadow:0 0 0 1px var(--edge),0 12px 40px #000a}
+.tabs{border-bottom:1px solid #9c805044;padding-bottom:10px}
+#title .box{background:linear-gradient(180deg,#121822ed,#0c1016f5);border:1px solid var(--edge);border-image:none;border-radius:8px;box-shadow:0 0 0 5px #0c1016b0,0 0 0 6px #9c805055,0 30px 90px #000;padding:28px 32px;gap:16px}
+#title h1{color:#f6e3b6;background:linear-gradient(180deg,#fff3d0,#d9a95a 75%,#9a6a2c);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 8px #000)}
+#title .box p{color:#c3c7cd}#title .box b{font-weight:500;color:#d8c9a6}#title button b,#title button:disabled{font-weight:500}
+.nd{border:2px solid #d9b264;background:linear-gradient(#3a4658,#1c2430)}.nd.on{background:linear-gradient(#ecc981,#a87632);color:#22180a}.nd.dn{background:linear-gradient(#3f7a5f,#21483a)}
+.crn{color:var(--gold)}.kmp{background:#ffffff0c;border-left:3px solid var(--gold)}
+.ptx{background:linear-gradient(180deg,#1d2531f5,#11161ff8);color:var(--ink);border:1px solid var(--edge);border-image:none;border-radius:8px}.pn{color:var(--gold)}
+#hlist button{background:radial-gradient(circle at 50% 35%,#4a5668,#1c232e);border:1px solid #58606e;border-radius:5px}#hlist .on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 4px 12px #000a}
+.vsc li{background:#0006;border-color:#3c4553;color:#b9bfc8}.vsc .on{background:#4a3f2b;border-color:var(--gold)}.sks .vol{border-color:#4a5361}.kru .card:not(.ano){filter:saturate(.3)}.kru .ano{box-shadow:none;border-color:var(--gold)}
+input[type=range]{accent-color:#d9b264}a{color:#dcbf85}
+@media(max-width:800px){#side{padding:8px;gap:8px}#res{padding:0 12px;gap:16px}#tw .tabs,#camp .tabs{background:#10151d!important}#bbar{padding:7px 8px}button{padding:4px 8px}#dlg>div{padding:16px 16px}#title .box{padding:18px 16px;gap:12px}}
+@media(orientation:landscape) and (max-height:520px){#side{padding:6px;gap:6px}#dlg>div{padding:10px 16px}#title .box{padding:10px 18px;gap:8px 12px}#tw .tabs{background:#10151d!important}#bbar{padding:5px 8px}button{padding:2px 8px}}
+
+button.on small,button.on span{color:#f3e6c8!important;opacity:.9}
+#tc{filter:saturate(.66) brightness(.80) contrast(1.06)}
+#camp canvas:not([data-p]):not([data-u]){filter:saturate(.72) brightness(.88) contrast(1.05)}
+</style></head><body>
 <div id="game">
  <div id="mapw"><canvas id="cv"></canvas><div id="goal" class="hide"></div><div id="hlist"></div><div id="uloz" aria-live="polite"></div><div id="toast" style="opacity:0"></div></div><div id="zk" aria-hidden="true"></div>
  <div id="side"><canvas id="mini" width="40" height="40"></canvas>
@@ -152,7 +199,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
  <div><b>Tvoj národ vo voľnej hre</b><div class="g2" id="oFac"></div></div>
  <div><b>Obtiažnosť</b><div class="row" id="oDif"></div></div>
  <div><b>Mapa voľnej hry</b><div class="row" id="oMap"></div></div>
- <button id="bCamp" style="font-size:22px;min-height:58px">Kampane</button><button id="bNew">Voľná hra</button><button id="bCont">Pokračovať v uloženej hre</button><button id="bLoad">Načítať starší ťah</button><div class="t2"><button id="bVeza">Veža skúšok</button><button id="bDen">Denná výzva</button><button id="bKron">Kronika</button><button id="bHelp">Ako sa hrá</button><button id="bUcet" class="hide">Prihlásiť sa a uložiť postup</button><button id="bInst">Pridať na plochu ako appku</button><a href="/" id="sf">spiritfamily.sk, verzia 16.1</a></div></div></div>
+ <button id="bCamp" style="font-size:22px;min-height:58px">Kampane</button><button id="bNew">Voľná hra</button><button id="bCont">Pokračovať v uloženej hre</button><button id="bLoad">Načítať starší ťah</button><div class="t2"><button id="bVeza">Veža skúšok</button><button id="bDen">Denná výzva</button><button id="bKron">Kronika</button><button id="bHelp">Ako sa hrá</button><button id="bUcet" class="hide">Prihlásiť sa a uložiť postup</button><button id="bInst">Pridať na plochu ako appku</button><a href="/" id="sf">spiritfamily.sk, verzia 17</a></div></div></div>
 <div id="pri" class="full hide"><canvas></canvas><div class="tit"></div><div class="ptx"><b class="pn"></b><p class="pv" aria-live="polite"></p><div class="vb"></div></div><div class="pb"><button class="hl"></button><button class="au"></button><button class="sk">Preskočiť</button><button class="da">Ďalej</button></div></div><div id="ban" role="status"></div>
 <div id="dlg" class="hide"></div><div id="tip" class="hide"></div>
 <script type="importmap">{"imports":{"three":"./kniznica/three.module.min.js","three/addons/":"./kniznica/"}}</script>
@@ -1233,7 +1280,7 @@ function drawB(){if(D3)return D3.boj();const C=$('bc'),c=C.getContext('2d'),k=bs
   if(f.t=='proj'){const q=f.p,ar=f.k=='arrow'||f.k=='kam',H=f.k=='kam'?120:f.k=='arrow'?40:14,X=f.x+(f.X-f.x)*q,Y=f.y+(f.Y-f.y)*q-Math.sin(q*3.14)*H,an=Math.atan2(f.Y-f.y-Math.cos(q*3.14)*H*3,f.X-f.x);if(f.k=='arrow'){const u=Math.cos(an),w=Math.sin(an);line(c,'#fff5',2,X-u*46,Y-w*46,X-u*18,Y-w*18);line(c,'#2b190d',3.4,X-u*18,Y-w*18,X+u*6,Y+w*6);poly(c,'#e6ebf0',X+u*14,Y+w*14,X+u*4-w*4,Y+w*4+u*4,X+u*4+w*4,Y+w*4-u*4);line(c,'#d8452f',3,X-u*19,Y-w*19,X-u*13,Y-w*13)}else if(f.k=='kam'){ell(c,'#3b352e',X,Y,11);ell(c,'#8e8678',X-2,Y-2,9);ell(c,'#b9b0a1',X-4,Y-4,4)}else{const z=f.k=='fire'?'#ff7a1b':f.k=='zelo'?'#6dff7a':f.k=='lad'?'#7fd0ff':'#b98aff';if(Math.random()<.8)B.fx.push({t:'sp',x:X,y:Y,vx:(Math.random()-.5)*50,vy:(Math.random()-.5)*50-20,c:z,t0:tick,d:380,r:3+Math.random()*4});const g=c.createRadialGradient(X,Y,0,X,Y,f.k=='fire'?34:24);g.addColorStop(0,'#fff');g.addColorStop(.3,z);g.addColorStop(1,z+'00');c.fillStyle=g;c.fillRect(X-34,Y-34,68,68)}}c.globalAlpha=1}
  B.fx=B.fx.filter(f=>!f.d||tick-f.t0<f.d);B.dy=B.dy.filter(z=>tick-z.t0<900);
  castice(c,LW,LH,B.ter);PORADIE(c);c.restore()}
-function PORADIE(c){if(B.sil)for(const i of[0,1]){const f=silNar(i);if(f<0)continue;const W=150,X=i?LW-W-14:14,v=B.sil[i]/100;c.fillStyle='#210c0dd0';c.strokeStyle='#b98a4a';c.lineWidth=2;c.beginPath();c.roundRect(X,9,W,38,7);c.fill();c.stroke();c.fillStyle='#000a';c.fillRect(X+8,31,W-16,9);c.fillStyle=SILA[f].c;if(v>=1)c.globalAlpha=.7+.3*Math.sin(tick/160);c.fillRect(X+8,31,(W-16)*v,9);c.globalAlpha=1;c.fillStyle='#f5e7c8';c.font='700 15px "Alegreya Sans",sans-serif';c.textAlign=i?'right':'left';c.fillText(SILA[f].n,i?X+W-9:X+9,26)}const q=[...order()].slice(0,10),x0=LW/2-q.length*23;c.fillStyle='#210c0dd0';c.strokeStyle='#b98a4a';c.lineWidth=2;c.beginPath();c.roundRect(x0-56,5,q.length*46+66,56,8);c.fill();c.stroke();c.fillStyle='#f5e7c8';c.font='700 14px "Alegreya Sans",sans-serif';c.textAlign='left';c.fillText('Kolo '+B.round,x0-46,38);q.forEach((s,i)=>{const X=x0+i*46+23;c.fillStyle=gr(c,0,10,0,56,SIDE(B.sd[s.side].p),'#1a0f12');c.fillRect(X-20,10,40,46);c.save();c.beginPath();c.rect(X-20,10,40,46);c.clip();fit(c,UN[s.u],X,54,40);c.restore();if(!i){c.strokeStyle='#ffe76a';c.lineWidth=3;c.strokeRect(X-20,10,40,46)}})}
+function PORADIE(c){if(B.sil)for(const i of[0,1]){const f=silNar(i);if(f<0)continue;const W=150,X=i?LW-W-14:14,v=B.sil[i]/100;c.fillStyle='#0d1219e0';c.strokeStyle='#9c805088';c.lineWidth=1.5;c.beginPath();c.roundRect(X,9,W,38,7);c.fill();c.stroke();c.fillStyle='#000a';c.fillRect(X+8,31,W-16,9);c.fillStyle=SILA[f].c;if(v>=1)c.globalAlpha=.7+.3*Math.sin(tick/160);c.fillRect(X+8,31,(W-16)*v,9);c.globalAlpha=1;c.fillStyle='#f5e7c8';c.font='700 15px "Alegreya Sans",sans-serif';c.textAlign=i?'right':'left';c.fillText(SILA[f].n,i?X+W-9:X+9,26)}const q=[...order()].slice(0,10),x0=LW/2-q.length*23;c.fillStyle='#0d1219e0';c.strokeStyle='#9c805088';c.lineWidth=1.5;c.beginPath();c.roundRect(x0-56,5,q.length*46+66,56,8);c.fill();c.stroke();c.fillStyle='#f5e7c8';c.font='700 14px "Alegreya Sans",sans-serif';c.textAlign='left';c.fillText('Kolo '+B.round,x0-46,38);q.forEach((s,i)=>{const X=x0+i*46+23;c.fillStyle=gr(c,0,10,0,56,SIDE(B.sd[s.side].p),'#0b0e13');c.fillRect(X-20,10,40,46);c.save();c.beginPath();c.rect(X-20,10,40,46);c.clip();fit(c,UN[s.u],X,54,40);c.restore();if(!i){c.strokeStyle='#ffe76a';c.lineWidth=3;c.strokeRect(X-20,10,40,46)}})}
 function bpos(e){if(D3)return D3.bzem(e);const r=$('bc').getBoundingClientRect(),[ox,oy]=bof(),k=bsc();return[(e.clientX-r.left-ox)/k,(e.clientY-r.top-oy)/k]}
 function bHover(mx,my){const s=B.cur;let h=null,bd=40;for(let y=0;y<BH;y++)for(let x=0;x<BW;x++){const[a,b]=hpx(x,y),d=Math.hypot(a-mx,b-my);if(d<bd)bd=d,h=[x,y]}let t=h&&sAt(...h);if(!t||!B.spell&&t.side==s.side){let q=1,z=null;for(const a of live()){if(!B.spell&&a.side==s.side)continue;const H=uh(a.u),w=Math.max(46,wOf(UN[a.u],H)*.8),v=D3?D3.bv(a):Math.max(Math.abs(mx-a.px)/(w/2),Math.abs(my-a.py-14+H/2)/(H/2+4));if(v<q)q=v,z=a}if(z&&(!t||q<.75))t=z}
  if(B.spell=='#sch')return schHover(s,t);if(B.spell){const k=B.spell,S=SP[k],H=B.sd[s.side].hero,ok=t&&cielOk(s.side,k,t);return t?{e:t,ok:!!ok,sp:1,txt:ok?`${S.n} → ${U[t.u].n}${S.dmg&&!S.kruh?`: ${skodaK(H,k,t)} poškodenia, padne ${kills(t,skodaK(H,k,t))}`:''}`:imun(t,k)&&(S.t=='e')==(t.side!=s.side)?`${U[t.u].n}: kúzlo na tento oddiel neúčinkuje`:'Na tento oddiel sa kúzlo nedá použiť'}:{txt:`${S.n}: vyber cieľ. Klik mimo zruší kúzlo.`}}
